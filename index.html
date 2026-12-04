@@ -129,7 +129,7 @@ document.getElementById('defSearch').addEventListener('input',renderDefs);render
     e.preventDefault(); const full_name=document.getElementById('signupName').value.trim(); const student_number=document.getElementById('signupNumber').value.trim(); const email=document.getElementById('signupEmail').value.trim(); const password=document.getElementById('signupPassword').value;
     if(!full_name||!student_number||password.length<8){say('أكمل البيانات وتأكد أن كلمة المرور 8 أحرف على الأقل.','err');return;}
     say('جارٍ إنشاء الحساب...');
-    const {data,error}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,user_metadata:{full_name,student_number}}});
+    const {data,error}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{full_name,student_number}}});
     if(error){say('تعذر إنشاء الحساب: '+error.message,'err');return;}
     say(data.session?'تم إنشاء الحساب وتسجيل الدخول.':'تم إنشاء الحساب. افحص بريدك الإلكتروني لتأكيد التسجيل قبل تسجيل الدخول.','ok');
     if(data.session) await showSession(data.session);
