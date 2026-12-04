@@ -20,6 +20,7 @@
     'https://xvoyywbbsmnlorvlcnhd.supabase.co',
     'sb_publishable_G0_VJxZnYdpxQ4kLFa-gXA_F5mqw8kq'
 );
+    const supabaseClient = window.supabase.createClient(
 (async () => {
   const { data, error } = await supabaseClient
     .from('exams')
